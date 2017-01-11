@@ -9,5 +9,5 @@ This library is named after the element Tungsten.  The symbol for Tungsten is W,
     * A base class implementation for INotifyPropertyChanged
 * [Property\<TValue\>()](Property-TValue-)
     * A thread-safe class for handling value updates
-* [Property\<TOwner, TValue\>()](Property-TOwner, TValue-)
+* [Property\<TOwner, TValue\>()](Property-TOwner,-TValue)
     * A thread-safe class for handling value updates for a Property that has an owner
