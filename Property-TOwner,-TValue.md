@@ -5,9 +5,68 @@ Property\<TOwner, TValue\> is similar to [Property\<TValue\>](https://github.com
     public class MyClass
     {
         private Property<MyClass, int> _someInt = new Property<MyClass, int>();
+
         public MyClass()
         {
             PropertyHostMethods.InitializeProperties(this);
-            _someInt.Value = 5;
+        }
+    }
+
+or
+
+    public class MyClass
+    {
+        private Property<MyClass, int> _someInt = null;
+
+        public MyClass()
+        {
+            _someInt = new Property<MyClass, int>(this);
+        }
+    }
+
+or
+
+    public class MyClass
+    {
+        private Property<MyClass, int> _someInt = null;
+
+        public MyClass()
+        {
+            _someInt = new Property<MyClass, int>();
+            _someInt.Owner = this;
+        }
+    }
+
+And of course, the PropertyChanged event is available and the constructor can accept a callback to handle the property changed.
+
+    public class MyClass
+    {
+        private Property<MyClass, int> _someInt = null;
+
+        public MyClass()
+        {
+            _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
+            {
+                /* do something */
+            });
+            _someInt.PropertyChanged += (sender, propertyName) => { /* do something */ };
+
+            //now that the property has been allocated
+            PropertyHostMethods.InitializeProperties(this);
+        }
+    }
+
+I prefer callbacks to events, so I typically use it this way:
+
+    public class MyClass
+    {
+        private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
+        {
+            /* do something */
+        });
+
+        public MyClass()
+        {
+            PropertyHostMethods.InitializeProperties(this);
         }
     }
