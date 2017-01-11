@@ -3,6 +3,11 @@ Welcome to the Tungsten wiki!
 This library is named after the element Tungsten.  The symbol for Tungsten is W, so to make for quicker typing, the root namespace for Tungsten is W.
 
 # Exposed Classes
-* Lockable\<TValue\>()
-* Property\<TValue\>()
+* Lockable\<TValue\>() 
+    * A thread-safe value
+* PropertyChangedNotifier() 
+    * A base class implementation for INotifyPropertyChanged
+* Property\<TValue\>() 
+    * A thread-safe class for handling value updates
 * Property\<TOwner, TValue\>()
+    * A thread-safe class for handling value updates for a Property that has an owner
