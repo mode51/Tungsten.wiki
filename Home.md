@@ -11,3 +11,5 @@ This library is named after the element Tungsten.  The symbol for Tungsten is W,
     * A thread-safe class for handling value updates
 * [Property\<TOwner, TValue\>()](Property-TOwner,-TValue)
     * A thread-safe class for handling value updates for a Property that has an owner
+* [PropertyMethods](PropertyHost)
+    * A base class facilitating the PropertyHostMethods static methods
