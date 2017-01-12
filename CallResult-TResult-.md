@@ -1,0 +1,1 @@
+CallResult\<TResult\> is the generic form of CallResult with which you can return a success/failure, an exception and a result.
