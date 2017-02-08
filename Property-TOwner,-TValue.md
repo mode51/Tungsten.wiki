@@ -107,7 +107,6 @@ There is also a WaitForChanged method which will block the calling thread until 
         {
             System.Diagnostics.Trace.WriteLine("_someInt={0}", newValue);
         });
-        private
 
         public MyClass()
         {
