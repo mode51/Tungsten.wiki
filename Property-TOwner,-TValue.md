@@ -12,109 +12,120 @@ Property\<TOwner, TValue\> is similar to [Property\<TValue\>](https://github.com
 
 ## Use
 
-    public class MyClass
-    {
-        private Property<MyClass, int> _someInt = new Property<MyClass, int>();
-        
-        Public Property<MyClass, int> SomeIntProperty { get; } = new Property<MyClass, int>();
+```cs
+public class MyClass
+{
+    private Property<MyClass, int> _someInt = new Property<MyClass, int>();
+    Public Property<MyClass, int> SomeIntProperty { get; } = new Property<MyClass, int>();
 
-        public MyClass()
-        {
-            //this example calls the extension method directly
-            //_someInt and SomeIntProperty have already been allocated
-            PropertyHostMethods.InitializeProperties(this);
-        }
+    public MyClass()
+    {
+        //this example calls the extension method directly
+        //_someInt and SomeIntProperty have already been allocated
+        PropertyHostMethods.InitializeProperties(this);
     }
+}
+```
 
 or
 
-    public class MyClass
+```cs
+public class MyClass
+{
+    private Property<MyClass, int> _someInt = null;
+    
+    public Property<MyClass, int> SomeIntProperty { get; }
+
+    public MyClass()
     {
-        private Property<MyClass, int> _someInt = null;
+        _someInt = new Property<MyClass, int>(this);
+        SomeIntProperty = new Property<MyClass, int>(this);
 
-        Public Property<MyClass, int> SomeIntProperty { get; }
-
-        public MyClass()
-        {
-            _someInt = new Property<MyClass, int>(this);
-            SomeIntProperty = new Property<MyClass, int>(this);
-
-            //use the extension method to initialize fields and properties
-            this.InitializeProperties();
-        }
+        //use the extension method to initialize fields and properties
+        this.InitializeProperties();
     }
+}
+```
 
 or
 
-    public class MyClass
+```cs
+public class MyClass
+{
+    private Property<MyClass, int> _someInt = null;
+
+    public Property<MyClass, int> SomeIntProperty { get; }
+
+    public MyClass()
     {
-        private Property<MyClass, int> _someInt = null;
+        _someInt = new Property<MyClass, int>();
+        _someInt.Owner = this;
 
-        Public Property<MyClass, int> SomeIntProperty { get; }
-
-        public MyClass()
-        {
-            _someInt = new Property<MyClass, int>();
-            _someInt.Owner = this;
-
-            SomeIntProperty = new Property<MyClass, int>();
-            SomeIntProperty.Owner = this;
-        }
+        SomeIntProperty = new Property<MyClass, int>();
+        SomeIntProperty.Owner = this;
     }
+}
+```
 
 And of course, the PropertyChanged event is available and the constructor can accept a callback to handle the property changed.
 
-    public class MyClass
+```cs
+public class MyClass
+{
+    private Property<MyClass, int> _someInt = null;
+
+    public MyClass()
     {
-        private Property<MyClass, int> _someInt = null;
-
-        public MyClass()
-        {
-            //handle property changes via a callback in the constructor
-            _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
-            {
-                /* do something */
-            });
-
-            //handle property changes via the PropertyChanged event
-            _someInt.PropertyChanged += (sender, propertyName) => { /* do something */ };
-
-            //now that the property has been allocated
-            this.InitializeProperties();
-        }
-    }
-
-I prefer callbacks to events, so I typically use it this way:
-
-    public class MyClass
-    {
-        private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
+        //handle property changes via a callback in the constructor
+        _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
         {
             /* do something */
         });
 
-        public MyClass()
-        {
-            this.InitializeProperties();
-        }
+        //handle property changes via the PropertyChanged event
+        _someInt.PropertyChanged += (sender, propertyName) => { /* do something */ };
+
+        //now that the property has been allocated
+        this.InitializeProperties();
     }
+}
+```
+
+I prefer callbacks to events, so I typically use it this way:
+
+```cs
+public class MyClass
+{
+    private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
+    {
+        /* do something */
+    });
+
+    public MyClass()
+    {
+        this.InitializeProperties();
+    }
+}
+```
 
 There is also a WaitForChanged method which will block the calling thread until the property's value changes.  You can pass in a timeout (in milliseconds) if you need to.
       
-    public class MyClass : PropertyChangedNotifier
+```cs
+public class MyClass : PropertyChangedNotifier
+{
+    private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
     {
-        private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
-        {
-            System.Diagnostics.Trace.WriteLine("_someInt={0}", newValue);
-        });
+        System.Diagnostics.Trace.WriteLine("_someInt={0}", newValue);
+    });
 
-        public MyClass()
+    public MyClass()
+    {
+        Task.Run(() => 
         {
-            Task.Run(() => 
-            {
-                _someInt.WaitForChanged();
-                System.Diagnostics.Trace.WriteLine("The value changed");
-            });
-            _someInt.Value += 1;
-        }
+            _someInt.WaitForChanged();
+            System.Diagnostics.Trace.WriteLine("The value changed");
+        });
+        _someInt.Value += 1;
     }
+}
+```
