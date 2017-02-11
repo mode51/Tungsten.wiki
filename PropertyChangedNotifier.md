@@ -2,19 +2,20 @@ PropertyChangedNotifier provides the implementation of INotifyPropertyChanged in
 
 # Use
 
-    public class MyClass : PropertyChangedNotifier
-    {
-        private Lockable<int> _someInt = new Lockable<int>();
+```cs
+public class MyClass : PropertyChangedNotifier
+{
+    private Lockable<int> _someInt = new Lockable<int>();
         
-        protected override object GetValue()
-        {
-            return _someInt.Value;
-        }
-        protected override void SetValue(object value, string callerMemberName = "")
-        {
-            _someInt.Value = (int)value;
-            //call the base implementation to raise the OnPropertyChanged
-            base.SetValue(value, callerMemberName);
-        }        
+    protected override object GetValue()
+    {
+        return _someInt.Value;
     }
-
+    protected override void SetValue(object value, string callerMemberName = "")
+    {
+        _someInt.Value = (int)value;
+        //call the base implementation to raise the OnPropertyChanged
+        base.SetValue(value, callerMemberName);
+    }        
+}
+```
