@@ -17,4 +17,4 @@ This library is named after the element Tungsten.  The symbol for Tungsten is W,
     * Combines the functionality of PropertyHost and PropertyChangedNotifier into one class
 * [InvokeExtensions](InvokeExtensions) - A static class exposing InvokeEx extension methods (to ease InvokeRequired handling)
 * [CallResult](CallResult) - A non-generic class which can be used to return true/false and an exception from a function
-* [CallResult\<TResult\>](CallResult-TResult-) - Like CallResult except that you can also specify a result
+* [CallResult\<TResult\>](CallResult-TResult) - Like CallResult except that you can also specify a result
