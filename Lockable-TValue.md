@@ -2,13 +2,18 @@ The Lockable class provides thread-safe access to a generic value via the C# loc
 
 # Declaration
 
-    var someInt = new Lockable<int>();
+```cs
+var someInt = new Lockable<int>();
+```
 
 You can also initialize the value in the constructor:
-
-    var someInt = new Lockable<int>(5);
+```cs
+var someInt = new Lockable<int>(5);
+```
 
 # Use
 
-    someInt.Value = 5;
-    Console.WriteLine("The Value is {0}", someInt.Value);
+```cs
+someInt.Value = 5;
+Console.WriteLine("The Value is {0}", someInt.Value);
+```
