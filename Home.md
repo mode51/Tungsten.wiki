@@ -3,14 +3,13 @@ Welcome to the Tungsten wiki!
 This library is named after the element Tungsten.  The symbol for Tungsten is W, so to make for quicker typing, the root namespace for Tungsten is W.
 
 # Tungsten Classes
-* [Lockable\<TValue\>()](Lockable-TValue)
-    * A thread-safe value
-* [PropertyChangedNotifier()](PropertyChangedNotifier)
+* [Lockable](Lockable)
+    * A generic class wrapping a value in a thread-safe manner
+* [PropertyChangedNotifier](PropertyChangedNotifier)
     * A base class implementation for INotifyPropertyChanged
-* [Property\<TValue\>()](Property-TValue)
-    * A thread-safe class for handling value updates
-* [Property\<TOwner, TValue\>()](Property-TOwner,-TValue)
-    * A thread-safe class for handling value updates for a Property that has an owner
+* [Property](Property-TValue)
+    * Extends Lockable with additional functionality (such as events and IPropertyNotifier)
+    * May be self-owned or a child of a parent object (such as PropertyHost)
 * [PropertyMethods](PropertyHost)
     * A base class facilitating the PropertyHostMethods static methods
 * [PropertyHostNotifier]
