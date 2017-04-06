@@ -1,6 +1,17 @@
-Property/<TValue\> is a class which wraps a Lockable\<TValue\>.  It inherits PropertyChangedNotifier to implement INotifyPropertyChanged.  For this class, the sender in the PropertyChanged event is the property itself.
+# Property
+**Property\<TValue\>** is a class which wraps a **Lockable\<TValue\>**.  It inherits PropertyChangedNotifier to implement INotifyPropertyChanged.  For this class, the sender in the PropertyChanged event is the property itself.
 
-Use
+### Properties
+* **IsDirty** {get;} - true if the value has changed, otherwise false.  This value can be set to false by calling MarkAsClean().
+* **Value** {get; set;} - gets or sets the actual value of the property
+
+### Members
+* **LoadValue(value)** - Sets the value without raising events or calling the constructor callback.  IsDirty is also reset to false.
+* **MarkAsClean()** - this resets the **IsDirty** flag to false
+* **WaitForChanged()** - wait indefinitely for the value to change.  This uses a ManualResetEvent.Join to wait for the value to change.
+* **WaitForChanged(int msTimeout)** - wait the specified number of milliseconds for the value to change.  Returns true as soon as the value changes, otherwise false when the timeout has occurred.  This uses a ManualResetEvent.Join to wait for the value to change.
+
+### Use
 
 ```cs
 var Property<int> _someInt = new Property<int>();
@@ -32,19 +43,10 @@ var Property<int> _someInt = new Property<int>((sender, oldValue, newValue) =>
 });
 ```
 
-Property\<TOwner, TValue\> is similar to [Property\<TValue\>](https://github.com/mode51/Tungsten/wiki/Property-TValue) except that you can specify an owner.  The Owner property can be set during construction and after.  This can be done manually.  Or you can use the static class PropertyHostMethods which exposes a static method called InitializeProperties.  This method uses reflection to find all properties and fields and then sets the Owner to the specified value.  Using reflection is slower, but sometimes speed isn't the issue (and for most scenarios, it's probably not noticeable).
 
-# Properties
-* **IsDirty** {get;} - true if the value has changed, otherwise false.  This value can be set to false by calling MarkAsClean().
-* **Value** {get; set;} - gets or sets the actual value of the property
+**Property\<TOwner, TValue\>** is similar to **Property\<TValue\>** except that you can specify an owner.  The Owner property can be set during construction and after.  This can be done manually.  Or you can use the static class PropertyHostMethods which exposes a static method called InitializeProperties.  This method uses reflection to find all properties and fields and then sets the Owner to the specified value.  Using reflection is slower, but sometimes speed isn't the issue (and for most scenarios, it's probably not noticeable).
 
-# Members
-* **LoadValue(value)** - Sets the value without raising events or calling the constructor callback.  IsDirty is also reset to false.
-* **MarkAsClean()** - this resets the **IsDirty** flag to false
-* **WaitForChanged()** - wait indefinitely for the value to change.  This uses a ManualResetEvent.Join to wait for the value to change.
-* **WaitForChanged(int msTimeout)** - wait the specified number of milliseconds for the value to change.  Returns true as soon as the value changes, otherwise false when the timeout has occurred.  This uses a ManualResetEvent.Join to wait for the value to change.
-
-## Use
+### Use
 
 ```cs
 public class MyClass
