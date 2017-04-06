@@ -7,7 +7,7 @@ This library is named after the element Tungsten.  The symbol for Tungsten is W,
     * A generic class wrapping a value in a thread-safe manner
 * [PropertyChangedNotifier](PropertyChangedNotifier)
     * A base class implementation for INotifyPropertyChanged
-* [Property](Property-TValue)
+* [Property](Property)
     * Extends Lockable with additional functionality (such as events and IPropertyNotifier)
     * May be self-owned or a child of a parent object (such as PropertyHost)
 * [PropertyMethods](PropertyHost)
