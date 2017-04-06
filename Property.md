@@ -5,6 +5,10 @@
 * **IsDirty** {get;} - true if the value has changed, otherwise false.  This value can be set to false by calling MarkAsClean().
 * **Value** {get; set;} - gets or sets the actual value of the property
 
+### Events
+* **ValueChanged** - Raised after the value has changed
+* **ValueChanging** - Raised before the value changes (allows the caller to cancel the assignment)
+
 ### Members
 * **LoadValue(value)** - Sets the value without raising events or calling the constructor callback.  IsDirty is also reset to false.
 * **MarkAsClean()** - this resets the **IsDirty** flag to false
