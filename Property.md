@@ -48,7 +48,8 @@ var Property<int> _someInt = new Property<int>((sender, oldValue, newValue) =>
 ```
 
 
-**Property\<TOwner, TValue\>** is similar to **Property\<TValue\>** except that you can specify an owner.  The Owner property can be set during construction and after.  This can be done manually.  Or you can use the static class PropertyHostMethods which exposes a static method called InitializeProperties.  This method uses reflection to find all properties and fields and then sets the Owner to the specified value.  Using reflection is slower, but sometimes speed isn't the issue (and for most scenarios, it's probably not noticeable).
+## Property\<TOwner, TValue\>
+Similar to **Property\<TValue\>** except that you can specify an owner.  The Owner property can be set during construction and after.  This can be done manually.  Or you can use the static class PropertyHostMethods which exposes a static method called InitializeProperties.  This method uses reflection to find all properties and fields and then sets the Owner to the specified value.  Using reflection is slower, but sometimes speed isn't the issue (and for most scenarios, it's probably not noticeable).
 
 ### Use
 
