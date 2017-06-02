@@ -62,7 +62,7 @@ public class MyClass
     {
         //this example calls the extension method directly
         //_someInt and SomeIntProperty have already been allocated
-        PropertyHostMethods.InitializeProperties(this);
+        W.PropertyHostMethods.InitializeProperties(this);
     }
 }
 ```
@@ -70,6 +70,8 @@ public class MyClass
 or
 
 ```cs
+using W;
+
 public class MyClass
 {
     private Property<MyClass, int> _someInt = null;
@@ -90,6 +92,8 @@ public class MyClass
 or
 
 ```cs
+using W;
+
 public class MyClass
 {
     private Property<MyClass, int> _someInt = null;
@@ -110,6 +114,8 @@ public class MyClass
 And of course, the PropertyChanged event is available and the constructor can accept a callback to handle the property changed.
 
 ```cs
+using W;
+
 public class MyClass
 {
     private Property<MyClass, int> _someInt = null;
@@ -134,6 +140,8 @@ public class MyClass
 I prefer callbacks to events, so I typically use it this way:
 
 ```cs
+using W;
+
 public class MyClass
 {
     private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
@@ -151,6 +159,8 @@ public class MyClass
 There is also a WaitForChanged method which will block the calling thread until the property's value changes.  You can pass in a timeout (in milliseconds) if you need to.
       
 ```cs
+using W;
+
 public class MyClass : PropertyChangedNotifier
 {
     private Property<MyClass, int> _someInt = new Property<MyClass, int>((sender, oldValue, newValue) => 
