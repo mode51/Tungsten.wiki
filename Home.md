@@ -2,6 +2,8 @@ Welcome to the Tungsten wiki!
 
 This library is named after the element Tungsten.  The symbol for Tungsten is W, so to make for quicker typing, the root namespace for Tungsten is W.
 
+Please note that Tungsten is a work in progress and this documentation may not be up to date or may be incomplete.
+
 # Tungsten Classes
 * [Lockable](Lockable)
     * A generic class wrapping a value in a thread-safe manner
