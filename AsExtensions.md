@@ -1,4 +1,4 @@
-[AsExtensions](AsExtensions) are short-form extensions for byte/string conversion and compression
+[AsExtensions](AsExtensions) are short-form extensions for byte/string conversion and compression.  This project is complimented by [FromExtensions](FromExtensions).
 
 ```cs
 //sample base class with explicit IDisposable implementation
