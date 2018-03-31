@@ -4,8 +4,7 @@ This library is named after the element Tungsten.  The symbol for Tungsten is W,
 
 Please note that Tungsten is a work in progress and this documentation may not be up to date or may be incomplete.
 
-Some of the more useful classes are:
-# Tungsten Classes
+#### Tungsten Classes
 * [Lockable](Lockable)
     * A generic class wrapping a value in a thread-safe manner
 * [Property](Property)
