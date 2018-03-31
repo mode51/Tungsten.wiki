@@ -20,12 +20,12 @@ public class Property<TValue> : Property<Property<TValue>, TValue>
 
 ### Use
 ```cs
-public class MyClass : UserControl
+public class PersonControl : UserControl
 {
     public Property<string> Name { get; } = new Property<string>();
-    public Property<MyClass, int> Age { get; private set; }
+    public Property<PersonControl, int> Age { get; private set; }
 
-    public MyClass()
+    public PersonControl()
     {
         InitializeComponent();
 
