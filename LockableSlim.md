@@ -1,4 +1,4 @@
-LockableSlim<TValue> uses a ReaderWriterLock to provide thread-safe access to an underlying value
+[LockableSlim](LockableSlim) uses a System.Threading.ReaderWriterLock to provide thread-safe access to an underlying value
 
 #### Use
 ```cs
