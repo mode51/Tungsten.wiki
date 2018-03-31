@@ -1,4 +1,4 @@
-PropertyBase is an abstract base class to Property.  It extends PropertySlim as seen below.
+PropertyBase is an abstract base class used by Property.  It extends PropertySlim as seen below.
 
 ```cs
 public abstract class PropertyBase<TValue> : IDisposable, IProperty<TValue>
