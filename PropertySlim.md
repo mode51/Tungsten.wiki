@@ -1,5 +1,12 @@
 PropertySlim<TValue> extends Lockable<TValue> and adds support for INotifyPropertyChanged.
 
+```cs
+public class PropertySlim<TValue> : Lockable<TValue>, INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler PropertyChanged;
+}
+```
+
 #### Use
 
 ```cs
