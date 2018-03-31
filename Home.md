@@ -30,7 +30,7 @@ Please note that Tungsten is a work in progress and this documentation may not b
 * [Lockable](Lockable) - extends [LockableSlim](LockableSlim) with additional functionality
 
 ##### Tungsten.Logging
-* [Logging](Logging) - extensible method for logging information
+* [Logging](Logging) - simple yet extensible method for logging information
 
 ##### Tungsten.Net
 * [Tcp.TcpClient](Tcp.TcpClient) - a simplified Tcp client (send/receive byte[])
