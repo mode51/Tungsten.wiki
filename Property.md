@@ -1,12 +1,12 @@
-Property\<TOwner, TValue\>** extends **PropertySlim\<TValue\>** with additional functionality.
+Property extends PropertySlim with the additional functionality seen below.
 
 ```cs
 public class Property<TOwner, TValue> : PropertySlim<TValue>
 {
     // added properties
-    public bool IsDirty {get; set;} // True if Value has changed, otherwise false.  Set IsDirty to false manually to mark as clean.
-    public TOwner Owner {get; set;} // The owner of this property, as determined by the constructor
-    public TValue DefaultValue { get; set;}
+    public bool IsDirty { get; set; } // True if Value has changed, otherwise false.  Set IsDirty to false manually to mark as clean.
+    public TOwner Owner { get; set; } // The owner of this property, as determined by the constructor
+    public TValue DefaultValue { get; set; }
 	
     //added methods
     public void LoadValue(TValue value); //Sets the value without raising events or calling the constructor callback.  IsDirty is also reset to false.
@@ -22,13 +22,16 @@ public class Property<TValue> : Property<Property<TValue>, TValue>
 ```cs
 public class MyClass
 {
-    public Property<MyClass, int> Age {get;}
+    public Property<MyClass, int> Age { get; private set; }
 
     public MyClass()
     {
+        // create the property, setting owner to this instance of MyClass
+        // set the initial value to 26 and pass in a ValueChanged callback
         Age = new Property<MyClass, int>(this, 26, (owner, oldValue, newValue) => { /* do something */ });
-        Age.Value = 27;  // Sets the Age.IsDirty flag to true
-        Age.IsDirty = false;
+        Age.Value = 27;  // sets the Age.IsDirty flag to true
+        Age.IsDirty = false; // manually mark as clean
+        Age.LoadValue(28); // does not set Age.IsDirty flag
         ((IOwnedProperty)Age).SetOwner(someOtherObject); // sets the value of Owner to someOtherObject
     }
 }
