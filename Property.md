@@ -20,19 +20,32 @@ public class Property<TValue> : Property<Property<TValue>, TValue>
 
 ### Use
 ```cs
-public class MyClass
+public class MyClass : UserControl
 {
+    public Property<string> Name { get; } = new Property<string>();
     public Property<MyClass, int> Age { get; private set; }
 
     public MyClass()
     {
+        InitializeComponent();
+
+        Name.Value = "Jordan";
+
         // create the property, setting owner to this instance of MyClass
-        // set the initial value to 26 and pass in a ValueChanged callback
+        // set the initial value to a wishful age of 26 and pass in a ValueChanged callback
         Age = new Property<MyClass, int>(this, 26, (owner, oldValue, newValue) => { /* do something */ });
         Age.Value = 27;  // sets the Age.IsDirty flag to true
         Age.IsDirty = false; // manually mark as clean
         Age.LoadValue(28); // does not set Age.IsDirty flag
         ((IOwnedProperty)Age).SetOwner(someOtherObject); // sets the value of Owner to someOtherObject
+
+        DataContext = this;
     }
 }
+```
+
+As with [PropertySlim](PropertySlim), [Property](Property) can be used for data binding in Xaml:
+```xaml
+<TextBlock x:Name="txtName" Text="{Binding Name.Value}" />
+<Slider x:Name="sliderDesiredAge" Value="{Binding Age.Value}" Minimum="0" Maximum="100" />
 ```
