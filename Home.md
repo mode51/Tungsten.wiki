@@ -33,14 +33,18 @@ Please note that Tungsten is a work in progress and this documentation may not b
 * [Logging](Logging) - extensible method for logging information
 
 ##### Tungsten.Net
-* [Tcp.TcpClient](Tcp.TcpClient) - a simplified Tcp client (byte[] and Generics)
-* [Tcp.TcpHost](Tcp.TcpHost) - the server-side component for hosting connections from Tcp.TcpClient clients
+* [Tcp.TcpClient](Tcp.TcpClient) - a simplified Tcp client (send/receive byte[])
+* [Tcp.TcpHost](Tcp.TcpHost) - the server-side component for hosting connections from Tcp.TcpClient clients (send/receive byte[])
+* [Tcp.Generic.TcpClient](Tcp.Generic.TcpClient) - a Generic version of Tcp.TcpClient (send/receive CLR types)
+* [Tcp.Generic.TcpHost](Tcp.Generic.TcpHost) - a Generic version of Tcp.TcpHost (send/receive CLR types)
 * [Tcp.SecureTcpClient](Tcp.SecureTcpClient) - extends Tcp.TcpClient with assymetric encryption (must be used with Tcp.SecureTcpHost)
 * [Tcp.SecureTcpHost](Tcp.SecureTcpHost) - the server-side component for hosting connections from SecureTcpClient clients
-* [Udp.UdpPeer](Udp.UdpPeer) - a Udp peer (byte[] and Generics)
+* [Tcp.Generic.SecureTcpClient](Tcp.Generic.SecureTcpClient) - a Generic version of Tcp.SecureTcpClient (send/receive CLR types)
+* [Tcp.Generic.SecureTcpHost](Tcp.Generic.SecureTcpHost) - a Generic version of Tcp.SecureTcpHost (send/receive CLR types)
+* [Udp.UdpPeer](Udp.UdpPeer) - a Udp peer (send/receive byte[])
+* [Udp.Generic.UdpPeer](Udp.Generic.UdpPeer) - a Udp peer (send/recieve CLR types)
 * [RPC.Client](RPC.Client) - client for making calls on a remote RPC.Server
 * [RPC.Server](RPC.Server) - server for hosting an API which can be invoked via calls from an RPC.Client
-
 
 ##### Tungsten.Property
 * [Property](Property) - extends [PropertySlim](PropertySlim) with additional functionality
