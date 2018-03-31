@@ -6,8 +6,7 @@ Please note that Tungsten is a work in progress and this documentation may not b
 
 #### Tungsten Classes
 * [CallResult](CallResult) - A class which can be used to return true/false, an exception and even custom data from a function
-* [Lockable](Lockable)
-    * A generic class wrapping a value in a thread-safe manner
-* [Property](Property)
-    * Extends Lockable with additional functionality (such as events and INotifyPropertyChanged)
-    * May be self-owned or a child of a parent object (such as PropertyHost)
+* [LockableSlim](LockableSlim) - Lightweight class wrapping a value in a thread-safe manner
+* [Lockable](Lockable) - Extends [LockableSlim](LockableSlim) with additional functionality
+* [PropertySlim](PropertySlim) - Extends [Lockable](Lockable) with additional functionality and adds support for INotifyPropertyChanged
+* [Property](Property) - Extends [PropertySlim](PropertySlim) with additional functionality
