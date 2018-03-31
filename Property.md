@@ -1,4 +1,4 @@
-Property extends PropertySlim with the additional functionality seen below.
+[Property](Property) extends [PropertySlim](PropertySlim) with the additional functionality seen below.
 
 ```cs
 public class Property<TOwner, TValue> : PropertySlim<TValue>
