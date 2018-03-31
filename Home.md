@@ -33,10 +33,14 @@ Please note that Tungsten is a work in progress and this documentation may not b
 * [Logging](Logging) - extensible method for logging information
 
 ##### Tungsten.Net
-* [TcpClient](TcpClient) - a simplified Tcp client (designed to be used with TcpHost, but it's not required)
-* [TcpHost](TcpHost) - the server-side component for hosting connections from TcpClient clients
-* [SecureTcpClient](SecureTcpClient) - extends TcpClient with assymetric encryption (must be used with SecureTcpHost)
-* [SecureTcpHost](SecureTcpHost) - the server-side component for hosting connections from SecureTcpClient clients
+* [Tcp.TcpClient](Tcp.TcpClient) - a simplified Tcp client (byte[] and Generics)
+* [Tcp.TcpHost](Tcp.TcpHost) - the server-side component for hosting connections from Tcp.TcpClient clients
+* [Tcp.SecureTcpClient](Tcp.SecureTcpClient) - extends Tcp.TcpClient with assymetric encryption (must be used with Tcp.SecureTcpHost)
+* [Tcp.SecureTcpHost](Tcp.SecureTcpHost) - the server-side component for hosting connections from SecureTcpClient clients
+* [Udp.UdpPeer](Udp.UdpPeer) - a Udp peer (byte[] and Generics)
+* [RPC.Client](RPC.Client) - client for making calls on a remote RPC.Server
+* [RPC.Server](RPC.Server) - server for hosting an API which can be invoked via calls from an RPC.Client
+
 
 ##### Tungsten.Property
 * [Property](Property) - extends [PropertySlim](PropertySlim) with additional functionality
@@ -52,3 +56,7 @@ Please note that Tungsten is a work in progress and this documentation may not b
 * [ReaderWriterLocker](ReaderWriterLocker) - provides resource locking via System.Threading.ReaderWriterLock
 * [SemaphoreSlimLocker](SemaphoreSlimLocker) - provides resource locking via System.Threading.SemaphoreSlim
 * [SpinLocker](SpinLocker) - provides resource locking via System.Threading.SpinLock
+
+##### Tungsten.IO.Pipes
+* [PipeClient](PipeClient) - a named pipe client class to make IPC easier (byte[] and Generics)
+* [PipeHost](PipeHost) - hosts multiple PipeServers to support concurrent PipeClient connections
