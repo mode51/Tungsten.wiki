@@ -1,4 +1,4 @@
-PropertySlim<TValue> extends Lockable<TValue> and adds support for INotifyPropertyChanged.
+[PropertySlim](PropertySlim) extends [Lockable](Lockable) and adds support for INotifyPropertyChanged.
 
 ```cs
 public class PropertySlim<TValue> : Lockable<TValue>, INotifyPropertyChanged
@@ -15,7 +15,7 @@ var someInt = new PropertySlim<int>();
 someInt.PropertyChanged += (o, e) => { /* do something */ };
 ```
 
-Because we now support INotifyPropertyChanged, PropertySlim can be used in Xaml.  Simply set the binding Path to PropertyName.Value:
+Because we now support INotifyPropertyChanged, [PropertySlim](PropertySlim) can be used in Xaml.  Simply set the binding Path to PropertyName.Value:
 ```xaml
 <TextBlock x:Name="txtUsername" Text="{Binding Path=Username.Value}" />
 ```
