@@ -1,15 +1,16 @@
-The Lockable class provides thread-safe access to a generic value via ReaderWriterLock (supporting recursion).  The Value get/set code is wrapped in a lock statement for thread-safe execution.
+[Lockable](Lockable) extends [LockableSlim](LockableSlim) by supporting IDisposable and adding a ValueChanged event and WaitForValueChanged method.
 
-There is a ValueChanged event which is raised when the value of Value changes.
+**Note that if an onValueChanged callback is passed into the constructor, it will b called before the ValueChanged event is raised.**
 
 ```cs
-public class Lockable<TValue> : LockableSlim<TValue>
+public class Lockable<TValue> : LockableSlim<TValue>, IDisposable
 {
     //additional events
     public event ValueChangedDelegate<TValue> ValueChanged;
 
     //additional methods
     public bool WaitForValueChanged(int msTimeout = -1); //
+    public void Dispose();
 }
 ```
 
@@ -19,7 +20,7 @@ public class Lockable<TValue> : LockableSlim<TValue>
 //declare the Lockable property
 protected Lockable<int> SomeInt { get;} = new Lockable<int>();
 .
-.
+. //do something on another thread which will change the value of SomeInt
 .
 // wait the specified number of milliseconds for the value to change
 if (someInt.WaitForValueChanged(5000)) //in this case, 5 seconds
@@ -30,4 +31,6 @@ else
 {
     //do something because the value did not change
 }
+
+someInt.Dispose();
 ```
