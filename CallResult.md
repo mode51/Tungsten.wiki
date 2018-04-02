@@ -1,6 +1,9 @@
 CallResult is a class to be used as a function return value.  You can return success or failure and an exception if desired.
 
 ```cs
+using System;
+using W;
+
 private CallResult CalculateAge()
 {
     var result = new CallResult(); //defaults: Success=False, Exception=null
@@ -21,6 +24,9 @@ private CallResult CalculateAge()
 In the generic form you can return a success/failure, an exception and a result:
 
 ```cs
+using System;
+using W;
+
 private CallResult<int> CalculateAge()
 {
     var result = new CallResult<int>(); //defaults: Success=False, Result=0, Exception=null
