@@ -1,6 +1,9 @@
 [AsExtensions](AsExtensions) are short-form extensions for byte/string conversion and compression.  This project is complimented by [FromExtensions](FromExtensions).
 
 ```cs
+using System;
+using W;
+
 //sample base class with explicit IDisposable implementation
 public class DataItemBase  : IDisposable
 {
