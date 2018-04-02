@@ -1,6 +1,11 @@
 Extension methods to write strings to System.Console
 
 ```cs
+using System;
+using W;
+
+public static void Main()
+{
     var message = "A console message";
     message.WriteFullConsoleLine();
     message.WriteToConsole(Console.BufferWidth - message.Length,0); //top right
@@ -18,4 +23,5 @@ Extension methods to write strings to System.Console
     "Top Right".WriteToConsole(72, 0);
     "Bottom Right".WriteToConsole(68, Console.BufferHeight-1);
     "Bottom Left".WriteToConsole(69, Console.BufferHeight-1);
+}
 ```
