@@ -2,6 +2,8 @@
 
 #### Use
 ```cs
+using W;
+
 public class LockableSlim<TValue>
 {
     public TValue Value {get; set;}
