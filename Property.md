@@ -20,6 +20,9 @@ public class Property<TValue> : Property<Property<TValue>, TValue>
 
 ### Use
 ```cs
+using System.Windows.Controls;
+using W;
+
 public class PersonControl : UserControl
 {
     public Property<string> Name { get; } = new Property<string>();
