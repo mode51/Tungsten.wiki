@@ -13,10 +13,21 @@ public class DataItem : DataItemBase
 }
 var item = new DataItem();
 
-var blobString = item.Blob.AsString(); //short-form to convert a byte array to a string (using UTF8)
-var blobData = blobString.AsBytes(); //convert a string to a byte array (using UTF8)
-var compressed = item.Blob.AsCompressed(); //compresses a byte array
-var base64 = blobString.AsBase64(); //converts a string to base64 encoding
-var stream = item.Blob.AsStream(); //intializes a new MemoryStream with a byte array
-item.As<IDisposable>()?.Dispose(); //simplifies use of the As operator
+//short-form to convert a byte array to a string (using UTF8)
+var blobString = item.Blob.AsString();
+
+//convert a string to a byte array (using UTF8)
+var blobData = blobString.AsBytes();
+
+//compresses a byte array
+var compressed = item.Blob.AsCompressed();
+
+//converts a string to base64 encoding
+var base64 = blobString.AsBase64();
+
+//intializes a new MemoryStream with a byte array
+var stream = item.Blob.AsStream();
+
+//simplifies use of the As operator 
+item.As<IDisposable>()?.Dispose();
 ```
