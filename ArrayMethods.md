@@ -1,6 +1,8 @@
 [ArrayMethods](ArrayMethods) provides extra functionality for working with arrays.
 
 ```cs
+using W;
+
     private byte[] complete = new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 ```
 Peek methods do not change the source array
