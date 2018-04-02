@@ -49,6 +49,6 @@ public class PersonControl : UserControl
 
 As with [PropertySlim](PropertySlim), [Property](Property) can be used for data binding in Xaml:
 ```xaml
-<TextBlock x:Name="txtName" Text="{Binding Name.Value}" />
-<Slider x:Name="sliderDesiredAge" Value="{Binding Age.Value}" Minimum="0" Maximum="100" />
+<TextBlock x:Name="txtName" Text="{Binding Path=Name.Value}" />
+<Slider x:Name="sliderDesiredAge" Value="{Binding Path=Age.Value}" Minimum="0" Maximum="100" />
 ```
