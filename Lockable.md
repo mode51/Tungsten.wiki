@@ -1,6 +1,6 @@
 [Lockable](Lockable) extends [LockableSlim](LockableSlim) by supporting IDisposable and adding a ValueChanged event and WaitForValueChanged method.
 
-**Note that if an onValueChanged callback is passed into the constructor, it will b called before the ValueChanged event is raised.**
+**Note that if an onValueChanged callback is passed into the constructor, it will be called before the ValueChanged event is raised.**
 
 ```cs
 public class Lockable<TValue> : LockableSlim<TValue>, IDisposable
@@ -16,6 +16,9 @@ public class Lockable<TValue> : LockableSlim<TValue>, IDisposable
 
 #### Use
 
+```cs
+using W;
+```
 ```cs
 //declare the Lockable property
 protected Lockable<int> SomeInt { get;} = new Lockable<int>();
