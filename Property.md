@@ -34,7 +34,7 @@ public class PersonControl : UserControl
 
         Name.Value = "Jordan";
 
-        // create the property, setting owner to this instance of MyClass
+        // create the property, setting owner to this instance of PersonControl
         // set the initial value to a wishful age of 26 and pass in a ValueChanged callback
         Age = new Property<MyClass, int>(this, 26, (owner, oldValue, newValue) => { /* do something */ });
         Age.Value = 27;  // sets the Age.IsDirty flag to true
