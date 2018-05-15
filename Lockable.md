@@ -37,3 +37,17 @@ else
 
 someInt.Dispose();
 ```
+
+You can pass in an initial value
+```cs
+public Lockable<string> Username { get; } = new Lockable<string>("New User");
+```
+
+You can pass in an Action<object, TValue, TValue> (where TValue is the declared type) which will be called when the property's Value changes:
+```cs
+public Lockable<string> Username { get; } = new Lockable<string>((sender, oldValue, newValue) => { /* Do something here */ });
+```
+Or do both:
+```cs
+public Lockable<string> Username { get; } = new Lockable<string>("New User", (sender, oldValue, newValue) => { /* Do something here */ });
+```
