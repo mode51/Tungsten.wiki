@@ -17,6 +17,7 @@ Please note that Tungsten is a work in progress and this documentation may not b
 * [ConsoleStringExtensions](ConsoleStringExtensions) - several methods to write text to System.Console
 
 ##### Tungsten.Encryption
+* [RSAMethods](RSAMethods) - static methods for RSA encryption
 * [RSA](RSA) - easily encrypt/decrypt data with RSA encryption
 
 ##### Tungsten.EventTemplate
