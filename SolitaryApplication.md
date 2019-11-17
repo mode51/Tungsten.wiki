@@ -1,5 +1,22 @@
 Tungsten.SolitaryApplication was designed to be as simple as possible.  The example here shows how easy it is to implement.
 
+This typical implementation:
+```cs
+    static class Program
+    {
+        /// <summary>
+        /// The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new frmMain());
+        }
+    }
+```
+Becomes
 ```cs
     static class Program
     {
