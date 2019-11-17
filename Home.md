@@ -26,6 +26,10 @@ Please note that this documentation is a work in progress and incomplete.
 ##### Tungsten.From
 * [FromExtensions](FromExtensions) - various extension methods to convert, decompress and decrypt
 
+##### Tungsten.IO.Pipes
+* [PipeClient](PipeClient) - a named pipe client class to make IPC easier (byte[] and Generics)
+* [PipeHost](PipeHost) - hosts multiple PipeServers to support concurrent PipeClient connections
+
 ##### Tungsten.Lockable
 * [LockableSlim](LockableSlim) - lightweight class wrapping a value in a thread-safe manner
 * [Lockable](Lockable) - extends [LockableSlim](LockableSlim) with additional functionality
@@ -51,6 +55,9 @@ Please note that this documentation is a work in progress and incomplete.
 * [Property](Property) - extends [PropertySlim](PropertySlim) with additional functionality
 * [PropertySlim](PropertySlim) - extends [Lockable](Lockable) with support for INotifyPropertyChanged
 
+##### Tungsten.SolitaryApplication
+* [SolitaryApplication](SolitaryApplication) - a helper class which makes it easy to disallow concurrent application instances
+
 ##### Tungsten.Threading
 * [Thread](Thread) - exposes four Sleep methods to use instead of System.Threading.Thread.Sleep()
 * [ThreadMethod](ThreadMethod) - easy background threading using a long-running-task
@@ -62,6 +69,3 @@ Please note that this documentation is a work in progress and incomplete.
 * [SemaphoreSlimLocker](SemaphoreSlimLocker) - provides resource locking via System.Threading.SemaphoreSlim
 * [SpinLocker](SpinLocker) - provides resource locking via System.Threading.SpinLock
 
-##### Tungsten.IO.Pipes
-* [PipeClient](PipeClient) - a named pipe client class to make IPC easier (byte[] and Generics)
-* [PipeHost](PipeHost) - hosts multiple PipeServers to support concurrent PipeClient connections
